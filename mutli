@@ -1,0 +1,27 @@
+package assign_5;
+import javax.swing.*;
+import java.awt.*;
+
+public class MultiSelectList {
+    public static void main(String[] args) {
+        JFrame f = new JFrame("JList Example");
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setSize(300, 200);
+
+        String[] fruits = {"Apple", "Banana", "Cherry", "Mango", "Orange"};
+        JList<String> list = new JList<>(fruits);
+        list.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+
+        JLabel lbl = new JLabel("Selected (2): Banana, Mango");
+        list.addListSelectionListener(e -> {
+        	 if (!e.getValueIsAdjusting()) { 
+        		var selected = list.getSelectedValuesList();
+            	lbl.setText("Selected (" + selected.size() + "): " + String.join(", ", selected));
+ 
+        	 }});
+
+        f.add(new JScrollPane(list), BorderLayout.CENTER);
+        f.add(lbl, BorderLayout.SOUTH);
+        f.setVisible(true);
+    }
+}
